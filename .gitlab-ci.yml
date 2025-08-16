@@ -3,12 +3,10 @@ image: maven:3.9.4-eclipse-temurin-17
 variables:
   MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
   DISPLAY: ":99"
-  CHROME_URL: "http://chrome:4444"
-
-
 services:
   - name: selenium/standalone-chrome:latest
     alias: chrome
+
 
 stages:
   - build
@@ -27,7 +25,6 @@ build-job:
     paths:
       - target/*.jar
     expire_in: 1 week
-
 test-job:
   stage: test
   script:
@@ -38,3 +35,5 @@ test-job:
       - target/surefire-reports/
     reports:
       junit: target/surefire-reports/*.xml
+
+

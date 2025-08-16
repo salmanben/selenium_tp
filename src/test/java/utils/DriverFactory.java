@@ -20,7 +20,7 @@ public class DriverFactory {
         if(driver == null) {
             try {
                 if("true".equalsIgnoreCase(System.getenv("CI"))) {
-                    String remoteUrl = System.getenv().getOrDefault("CHROME_URL", "http://localhost:4444");
+                    String remoteUrl = System.getenv().getOrDefault("CHROME_URL", "http://localhost:4444/wd/hub");
                     driver = new RemoteWebDriver(new URL(remoteUrl), options);
                 }else {
                     driver = new ChromeDriver(options);
