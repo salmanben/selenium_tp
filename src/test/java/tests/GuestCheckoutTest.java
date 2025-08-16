@@ -28,7 +28,7 @@ public class GuestCheckoutTest {
     @Test
     void should_redirect_guest_to_login_when_checking_out_original_coffee() {
         driver.get(HOME_PAGE_URL);
-        test.info("Opened Nespresso homepage");
+        test.info("Opened Nespresso homepagee");
 
 //        CookiesPage cookiesPage = new CookiesPage(driver);
 //        cookiesPage.handleCookies();
