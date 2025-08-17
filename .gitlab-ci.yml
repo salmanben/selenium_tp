@@ -2,7 +2,9 @@ image: maven:3.9.4-eclipse-temurin-17
 
 variables:
   MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
-  CHROME_URL: "http://chrome:4444/wd/hub"
+  DISPLAY: ":99"
+  CHROME_URL: "http://chrome:4444"
+
 
 services:
   - name: selenium/standalone-chrome:latest
@@ -11,6 +13,11 @@ services:
 stages:
   - build
   - test
+
+before_script:
+  - apt-get update && apt-get install -y curl unzip xvfb
+  - echo "Starting X virtual framebuffer..."
+  - Xvfb :99 -screen 0 1920x1080x24 &
 
 build-job:
   stage: build
